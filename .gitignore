@@ -6,3 +6,4 @@
 *.tfstate
 *.tfstate.backup
 terraform/crash.log
+terraform/*-config
