@@ -54,17 +54,17 @@ resource "kind_cluster" "main" {
 provider "helm" {
   kubernetes {
     host                   = kind_cluster.main.endpoint
-    cluster_ca_certificate = base64decode(kind_cluster.main.cluster_ca_certificate)
-    client_certificate     = base64decode(kind_cluster.main.client_certificate)
-    client_key             = base64decode(kind_cluster.main.client_key)
+    cluster_ca_certificate = kind_cluster.main.cluster_ca_certificate
+    client_certificate     = kind_cluster.main.client_certificate
+    client_key             = kind_cluster.main.client_key
   }
 }
 
 provider "kubernetes" {
   host                   = kind_cluster.main.endpoint
-  cluster_ca_certificate = base64decode(kind_cluster.main.cluster_ca_certificate)
-  client_certificate     = base64decode(kind_cluster.main.client_certificate)
-  client_key             = base64decode(kind_cluster.main.client_key)
+  cluster_ca_certificate = kind_cluster.main.cluster_ca_certificate
+  client_certificate     = kind_cluster.main.client_certificate
+  client_key             = kind_cluster.main.client_key
 }
 
 resource "helm_release" "argocd" {

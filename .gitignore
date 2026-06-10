@@ -1,1 +1,8 @@
 .claude/
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.backup
+terraform/crash.log
