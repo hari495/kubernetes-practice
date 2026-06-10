@@ -3,12 +3,11 @@ kind: Job
 metadata:
   name: myapp-job
   namespace: dev
-
 spec:
   template:
     spec:
       containers:
-      - name: myapp-job
-        image: busybox
-        command: ["echo", "hello from your job"]
+        - name: myapp-job
+          image: busybox
+          command: ["echo", "hello from your job"]
       restartPolicy: Never
